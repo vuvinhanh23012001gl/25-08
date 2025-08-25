@@ -34,6 +34,7 @@ const api_training = document.getElementById("api-training");
 // ==========================
 // 2. State Variables
 // ==========================
+let index_img_current = 0;
 let index_point_current = 0
 let flag_index_choose_last = 1 //giup gan gia tri lan dau cho index_choose_last
 let index_choose_last = null ; //
@@ -132,13 +133,14 @@ window.addEventListener("beforeunload", function (e) {
       e.preventDefault();  
 });
 btn_accept_and_send.addEventListener("click",()=>{
+    // console.log("shapes_all_la",shapes_all);
     let is_oke = true;
     let copy = shapes
     if(flag_index_choose_last==1){
         index_choose_last = index_point_current;  //cai dat index lan dau
         flag_index_choose_last = 0;
     }
-    console.log("btn_accept_and_send" + index_point_current);   // index dem tu so 0
+    // console.log("btn_accept_and_send" + index_point_current);   // index dem tu so 0
     next_page_img(index_point_current,index_choose_last);
     index_choose_last = index_point_current;
     reredrawAll(copy);
@@ -146,10 +148,10 @@ btn_accept_and_send.addEventListener("click",()=>{
     log.innerText = "";
     for(let i = 0;i<number_img_receive;i++){
         let check_data = shapes_all[`${i}`]?.shapes || [];
-        console.log("check_data.shapes.length",check_data.length);
+        // console.log("check_data.shapes.length",check_data.length);
         if (check_data.length  == 0){
           log.innerText +=`❌Chưa vẽ master thứ ${i}\n`;
-          console.log(`❌Chưa vẽ master thứ ${i}\n`);
+          // console.log(`❌Chưa vẽ master thứ ${i}\n`);
           status_oke = false;
           is_oke = false;
         }
@@ -158,8 +160,8 @@ btn_accept_and_send.addEventListener("click",()=>{
     log.innerText +=`✍️Tiến hành vẽ bổ sung các quy ước hình còn thiếu`;
     is_oke = false;
   }
-   console.log("--------------------------------------");
-   console.log("Kiểm tra tên quy ước hình nhập ");
+  //  console.log("--------------------------------------");
+  //  console.log("Kiểm tra tên quy ước hình nhập ");
   // phan nay se  huy comment sau khi chay ode kia oke
     for(let j = 0; j<number_img_receive;j++){
       let  dulieu = shapes_all?.[`${j}`]?.shapes;   // danh sach diem dau cua 1 hinh anh
@@ -170,7 +172,7 @@ btn_accept_and_send.addEventListener("click",()=>{
         let ten_max = i?.ten_khung_max||"";
         let ten_min = i?.ten_hinh_min ||"";
         if(ten_max === "" && ten_min === ""){
-          console.log(`Phát hiện master thứ ${j} không đặt tên`);
+          // console.log(`Phát hiện master thứ ${j} không đặt tên`);
           log.innerText =`❌Phát hiện Master thứ ${j} không đặt tên`;
          is_oke = false;
         }
@@ -186,12 +188,12 @@ btn_accept_and_send.addEventListener("click",()=>{
           for(let shape of arr_data ){
               if(shape.mode == "max"){
                 if(length_arr_data - 1 < shape.so_diem_dau){
-                    console.log(`✖️Kiểm tra lại master ${j}\n✖️Số điểm dầu trong bảng nhiều hơn số điểm dầu vẽ`);
+                    // console.log(`✖️Kiểm tra lại master ${j}\n✖️Số điểm dầu trong bảng nhiều hơn số điểm dầu vẽ`);
                     log.textContent = `✖️Kiểm tra lại master ${j}\n✖️Số điểm dầu trong bảng nhiều hơn số điểm dầu vẽ`;
                   
                 }
                 else if(length_arr_data - 1 > shape.so_diem_dau){
-                  console.log(`✖️Kiểm tra lại master ${j}\n ✖️Số điểm dầu trong bảng ít hơn số điểm dầu vẽ`);
+                  // console.log(`✖️Kiểm tra lại master ${j}\n ✖️Số điểm dầu trong bảng ít hơn số điểm dầu vẽ`);
                    log.textContent = `✖️Kiểm tra lại master ${j}\n✖️Số điểm dầu trong bảng ít hơn số điểm dầu vẽ`;
                 } 
               }
@@ -202,7 +204,7 @@ btn_accept_and_send.addEventListener("click",()=>{
       return;
     }
     else{
-         console.log("Dữ liệu Shape là :",shapes_all);
+        //  console.log("Dữ liệu Shape là :",shapes_all);
          log.textContent = `☑️Dữ liệu quy định master hợp lệ`;
          postData("/api_take_master/config_master",shapes_all);
     }
@@ -611,6 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
     div_create.appendChild(h_create);
     scroll_content.appendChild(div_create);
     div_create.addEventListener("click", () => {
+      index_img_current  = index;
       log.textContent = "";
       hidden_table_and_button(table_write_data,part_table_log);
       console.log("number_img_receive",number_img_receive);
@@ -639,7 +642,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-
+function delete_page_img(index) {
+    if (shapes_all.hasOwnProperty(`${index}`)) {
+        delete shapes_all[`${index}`]; // Xóa key trong dict
+        console.log(`Đã xóa trang ${index}`, shapes_all);
+    } else {
+        console.log(`Trang ${index} không tồn tại`);
+    }
+}
+function delete_shape_on_page(index, shape_idx) {
+    if (shapes_all.hasOwnProperty(`${index}`)) {
+        let shapes_page = shapes_all[`${index}`].shapes;
+        if (shape_idx >= 0 && shape_idx < shapes_page.length) {
+            shapes_page.splice(shape_idx, 1);  // Xóa shape tại vị trí
+            console.log(`Đã xóa shape ${shape_idx} tại trang ${index}`);
+        } else {
+            console.log("Chỉ số shape không hợp lệ");
+        }
+    } else {
+        console.log(`Trang ${index} không tồn tại`);
+    }
+}
 const videoSocket = io("/video");
 videoSocket.on("connect", () => {
             console.log("Đã kết nối server namespace /video");
@@ -1099,6 +1122,8 @@ if (newShape) {
 // =========================
 btn_undo.addEventListener("click", () => {
   if (shapes.length > 0) {
+    let lastIndex = shapes.length - 1;
+    delete_shape_on_page(lastIndex,index_img_current);
     shapes.pop();
     redrawAll();
     log.innerText = "👈Quay lại thành công\n";
@@ -1108,6 +1133,7 @@ btn_undo.addEventListener("click", () => {
 });
 
 btn_erase.addEventListener("click", () => {
+  delete_page_img(index_img_current);
   shapes = [];
   redrawAll();
   log.textContent = "🗑 Đã xóa tất cả hình.\n";
@@ -1143,9 +1169,8 @@ btn_check.addEventListener("click", () => {
 
         }
 //Kiem tra dien ten hay chua 
-    for(let j = 0; j<number_img_receive;j++){
+  
      // danh sach diem dau cua 1 hinh anh
-      if (shapes  == null){continue;}
       console.log("du lieu la",shapes);
       for (let i of shapes){
         console.log("doi tuong kla",i);
@@ -1158,7 +1183,7 @@ btn_check.addEventListener("click", () => {
         }
       }
     
-    }
+    
 
 
 
@@ -1223,7 +1248,7 @@ btn_check.addEventListener("click", () => {
   }
   log.innerText = all_ok
     ? "✅ OK không tìm thấy lỗi"
-    : "❌ Có hình Min không nằm trong Max.";
+    : "❌Điểm dầu không được nằm ngoài phạm vi hình khối";
 });
 
 
