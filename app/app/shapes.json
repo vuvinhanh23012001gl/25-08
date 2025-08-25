@@ -1,0 +1,99 @@
+[
+  {
+    "0": {
+      "shapes": [
+        {
+          "type": "rect",
+          "x1": 281,
+          "y1": 236,
+          "x2": 408,
+          "y2": 354,
+          "mode": "min",
+          "color": "blue",
+          "ten_hinh_min": "1",
+          "so_diem_dau": 1,
+          "kich_thuoc_min": 1,
+          "kich_thuoc_max": 1,
+          "tuong_thich_min": 1,
+          "tuong_thich_max": 1
+        }
+      ]
+    },
+    "1": {
+      "shapes": [
+        {
+          "type": "rect",
+          "x1": 452,
+          "y1": 99,
+          "x2": 613,
+          "y2": 204,
+          "mode": "min",
+          "color": "blue",
+          "ten_hinh_min": "1",
+          "so_diem_dau": 1,
+          "kich_thuoc_min": 1,
+          "kich_thuoc_max": 1,
+          "tuong_thich_min": 1,
+          "tuong_thich_max": 1
+        }
+      ]
+    },
+    "2": {
+      "shapes": [
+        {
+          "type": "rect",
+          "x1": 242,
+          "y1": 216,
+          "x2": 376,
+          "y2": 344,
+          "mode": "min",
+          "color": "blue",
+          "ten_hinh_min": "1",
+          "so_diem_dau": 1,
+          "kich_thuoc_min": 1,
+          "kich_thuoc_max": 1,
+          "tuong_thich_min": 1,
+          "tuong_thich_max": 1
+        }
+      ]
+    },
+    "3": {
+      "shapes": [
+        {
+          "type": "rect",
+          "x1": 489,
+          "y1": 256,
+          "x2": 757,
+          "y2": 402,
+          "mode": "min",
+          "color": "blue",
+          "ten_hinh_min": "1",
+          "so_diem_dau": 1,
+          "kich_thuoc_min": 1,
+          "kich_thuoc_max": 1,
+          "tuong_thich_min": 1,
+          "tuong_thich_max": 1
+        }
+      ]
+    },
+    "4": {
+      "shapes": [
+        {
+          "type": "rect",
+          "x1": 695,
+          "y1": 121,
+          "x2": 915,
+          "y2": 274,
+          "mode": "min",
+          "color": "blue",
+          "ten_hinh_min": "1",
+          "so_diem_dau": 1,
+          "kich_thuoc_min": 1,
+          "kich_thuoc_max": 1,
+          "tuong_thich_min": 1,
+          "tuong_thich_max": 1
+        }
+      ]
+    }
+  }
+]
